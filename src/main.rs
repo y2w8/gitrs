@@ -54,7 +54,7 @@ fn install_systemd_service(args: &Args) -> Result<(), Error> {
     let exe = std::env::current_exe()?;
     let service = format!(
         "[Unit]\n\
-         Description=git-rs — Lightweight Git web frontend\n\
+         Description=gitrs — Lightweight Git web frontend\n\
          After=network-online.target\n\
          Wants=network-online.target\n\
          \n\
@@ -75,8 +75,8 @@ fn install_systemd_service(args: &Args) -> Result<(), Error> {
         repos_dir = args.repos_dir,
     );
 
-    std::fs::write("/etc/systemd/system/git-rs.service", service)?;
-    println!("Installed /etc/systemd/system/git-rs.service");
+    std::fs::write("/etc/systemd/system/gitrs.service", service)?;
+    println!("Installed /etc/systemd/system/gitrs.service");
     Ok(())
 }
 
@@ -123,7 +123,7 @@ mod tests {
     #[test]
     fn markdown_escapes_attribute_injections_in_media() {
         let md = "![demo & test](https://github.com/user-attachments/assets/1234?a=1&b=2)";
-        let html = markdown::render(md, "git-rs", "main");
+        let html = markdown::render(md, "gitrs", "main");
         assert!(html.contains(r#"alt="demo &amp; test""#));
         assert!(
             html.contains(r#"src="https://github.com/user-attachments/assets/1234?a=1&amp;b=2""#)

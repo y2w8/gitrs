@@ -80,7 +80,7 @@ pub async fn patch(
     data.extend_from_slice(b"\n");
     data.extend_from_slice(diff.output.as_bytes());
 
-    writeln!(data, "--\ngit-rs {}", crate_version!())?;
+    writeln!(data, "--\ngitrs {}", crate_version!())?;
 
     Ok(HttpResponse::Ok().content_type("text").body(data))
 }

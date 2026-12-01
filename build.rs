@@ -4,11 +4,11 @@ fn main() {
     println!("cargo:rerun-if-changed=src");
     println!("cargo:rerun-if-changed=templates");
     println!("cargo:rerun-if-changed=static");
-    println!("cargo:rerun-if-changed=git-rs.service");
+    println!("cargo:rerun-if-changed=gitrs.service");
 
     // When running `cargo install` (release profile) with permissions to write to
-    // /etc/systemd/system, automatically install git-rs.service.
+    // /etc/systemd/system, automatically install gitrs.service.
     if std::env::var("PROFILE").as_deref() == Ok("release") {
-        let _ = std::fs::copy("git-rs.service", "/etc/systemd/system/git-rs.service");
+        let _ = std::fs::copy("gitrs.service", "/etc/systemd/system/gitrs.service");
     }
 }
